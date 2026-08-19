@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paceds Printing - Sistem Informasi Printing Custom</title>
+<style>
+:root{
+  --primary:#6d28d9;--primary2:#4c1d95;--soft:#f5f3ff;--bg:#f7f8fc;
+  --card:#fff;--text:#172033;--muted:#667085;--line:#e5e7eb;
+  --success:#16a34a;--warning:#d97706;--danger:#dc2626;--info:#2563eb;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--text)}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+.app{display:flex;min-height:100vh}
+.sidebar{width:255px;background:#17122b;color:#d9d3e8;position:fixed;left:0;top:0;bottom:0;padding:18px 14px;z-index:10;overflow:auto}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:800;font-size:19px;padding:5px 8px 22px}
+.brand-icon{width:42px;height:42px;border-radius:12px;background:var(--primary);display:grid;place-items:center;color:white;font-weight:900}
+.nav-title{font-size:10px;text-transform:uppercase;color:#8e86a5;font-weight:800;margin:18px 10px 7px}
+.nav button{display:block;width:100%;border:0;background:transparent;color:#cfc9df;text-align:left;padding:11px 12px;border-radius:9px;margin:2px 0;font-weight:600}
+.nav button:hover,.nav button.active{background:#31234f;color:#fff}
+.main{margin-left:255px;width:calc(100% - 255px)}
+.topbar{height:70px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 28px;position:sticky;top:0;z-index:8}
+.top-title{font-weight:800}.top-right{display:flex;gap:10px;align-items:center}
+.role{font-size:12px;font-weight:800;background:#ede9fe;color:#5b21b6;padding:7px 10px;border-radius:20px}
+.content{max-width:1500px;margin:auto;padding:28px}
+.page-head{display:flex;justify-content:space-between;gap:15px;align-items:center;margin-bottom:20px}
+.page-head h2{margin:0 0 5px;font-size:25px}.page-head p{margin:0;color:var(--muted);font-size:14px}
+.btn{border:0;border-radius:9px;padding:10px 14px;font-weight:700}
+.btn-primary{background:var(--primary);color:#fff}.btn-primary:hover{background:var(--primary2)}
+.btn-light{background:#f1f3f7;color:#344054}.btn-success{background:#dcfce7;color:#166534}
+.btn-danger{background:#fee2e2;color:#b91c1c}.btn-warning{background:#fef3c7;color:#92400e}
+.btn-info{background:#dbeafe;color:#1d4ed8}
+.grid{display:grid;gap:17px}.g4{grid-template-columns:repeat(4,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}
+.card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:19px}
+.stat{display:flex;justify-content:space-between;min-height:135px}.stat-icon{width:43px;height:43px;border-radius:12px;background:var(--soft);display:grid;place-items:center;font-size:20px}
+.stat h3{font-size:27px;margin:12px 0 4px}.muted{color:var(--muted);font-size:13px}
+.table-wrap{overflow:auto}.table{width:100%;border-collapse:collapse;font-size:13px}.table th,.table td{padding:12px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}.table th{font-size:11px;color:#667085;background:#fafafa;text-transform:uppercase}
+.badge{display:inline-block;padding:5px 9px;border-radius:20px;font-size:11px;font-weight:800}
+.green{background:#dcfce7;color:#166534}.blue{background:#dbeafe;color:#1d4ed8}.yellow{background:#fef3c7;color:#92400e}.red{background:#fee2e2;color:#b91c1c}.purple{background:#ede9fe;color:#6d28d9}.gray{background:#f2f4f7;color:#475467}
+.field{margin:13px 0}.field label{display:block;font-size:12px;font-weight:800;margin-bottom:6px}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:9px;padding:10px 12px;outline:0;background:#fff}.field textarea{min-height:90px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--primary);box-shadow:0 0 0 3px #6d28d918}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:15px}.filters input,.filters select{padding:10px 12px;border:1px solid var(--line);border-radius:9px}
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.product{padding:0;overflow:hidden}.product-img{height:145px;background:linear-gradient(135deg,#ede9fe,#ddd6fe);display:grid;place-items:center;font-size:52px}.product-body{padding:17px}.product-body h3{margin:8px 0}.price{color:var(--primary);font-weight:900;margin:10px 0}
+.progress{height:9px;background:#eceef2;border-radius:20px;overflow:hidden}.progress span{display:block;height:100%;background:var(--primary);border-radius:20px}
+.timeline{border-left:3px solid #ddd6fe;padding-left:20px;margin:18px 0}.step{position:relative;margin:0 0 20px}.step:before{content:"";position:absolute;left:-29px;top:2px;width:10px;height:10px;border-radius:50%;background:#c4b5fd;border:3px solid #fff;box-shadow:0 0 0 1px #c4b5fd}.step.done:before{background:var(--success);box-shadow:0 0 0 1px var(--success)}
+.notice{background:#eff6ff;color:#1e40af;border-radius:10px;padding:12px;font-size:13px}.empty{text-align:center;padding:40px;color:var(--muted)}
+.modal{position:fixed;inset:0;background:#11182799;display:grid;place-items:center;padding:18px;z-index:30}.modal-box{width:min(760px,100%);max-height:92vh;overflow:auto;background:#fff;border-radius:16px;padding:22px}.modal-head{display:flex;justify-content:space-between;align-items:center}.close{border:0;background:#f2f4f7;width:34px;height:34px;border-radius:50%;font-size:20px}
+.login{min-height:100vh;display:grid;place-items:center;padding:20px;background:linear-gradient(135deg,#24104e,#6d28d9,#a78bfa)}
+.login-box{width:min(450px,100%);background:#fff;border-radius:22px;padding:30px;box-shadow:0 30px 90px #0004}.login-box h1{margin:24px 0 7px}.login-box p{color:var(--muted);font-size:14px}.demo{margin-top:13px;background:#f5f3ff;color:#5b21b6;border-radius:10px;padding:11px;font-size:12px}
+.kpi{display:flex;justify-content:space-between;align-items:center}.kpi b{font-size:14px}.small{font-size:11px;color:var(--muted)}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:15px}.tabs button{border:0;background:#f1f3f7;padding:8px 12px;border-radius:8px;font-weight:700}.tabs button.active{background:#ede9fe;color:#5b21b6}
+.footer-note{font-size:12px;color:#98a2b3;margin-top:20px}
+@media(max-width:950px){.sidebar{width:72px}.brand span,.nav button span,.nav-title{display:none}.nav button{text-align:center}.main{margin-left:72px;width:calc(100% - 72px)}.g4{grid-template-columns:repeat(2,1fr)}.products{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.g4,.g3,.g2,.products{grid-template-columns:1fr}.content{padding:17px}.page-head{align-items:flex-start;flex-direction:column}.topbar{padding:0 14px}.sidebar{width:60px}.main{margin-left:60px;width:calc(100% - 60px)}}
+</style>
+</head>
+<body>
+
+<div id="loginPage" class="login">
+  <div class="login-box">
+    <div class="brand"><div class="brand-icon">P</div><span>Paceds Printing</span></div>
+    <h1>Sistem Informasi Printing Custom</h1>
+    <p>Prototype lengkap untuk informasi produk, desain, PO, pembayaran, produksi, monitoring, dan laporan.</p>
+    <div class="field"><label>Nama Pengguna</label><input id="loginName" value="Demo User"></div>
+    <div class="field"><label>Role</label>
+      <select id="loginRole">
+        <option>Pelanggan</option><option>Desainer</option><option>Admin</option><option>Pemilik</option>
+      </select>
+    </div>
+    <button class="btn btn-primary" style="width:100%" onclick="login()">Masuk Sistem</button>
+    <div class="demo">Mode prototype 1 HTML. Data demo disimpan di localStorage browser.</div>
+  </div>
+</div>
+
+<div id="app" class="app hidden">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-icon">P</div><span>Paceds Printing</span></div>
+    <div id="nav" class="nav"></div>
+  </aside>
+  <main class="main">
+    <header class="topbar">
+      <div class="top-title" id="pageTitle">Dashboard</div>
+      <div class="top-right"><span id="roleBadge" class="role"></span><button class="btn btn-light" onclick="logout()">Keluar</button></div>
+    </header>
+    <section id="content" class="content"></section>
+  </main>
+</div>
+
+<div id="modal" class="modal hidden"><div id="modalBox" class="modal-box"></div></div>
+
+<script>
+/* ==========================================================
+   PACEDS PRINTING - SINGLE HTML PROTOTYPE
+   Modul:
+   1. Informasi Produk & Katalog
+   2. Pengelolaan Desain
+   3. Purchase Order
+   4. Pembayaran / DP
+   5. Estimasi & Monitoring Produksi
+   6. Dashboard & Laporan
+   Aktor: Pelanggan, Desainer, Admin, Pemilik
+   ========================================================== */
+
+const DBKEY="paceds_single_html_v2";
+
+const defaultDB={
+  products:[
+    {id:1,name:"Gelang Event Kertas",category:"Gelang",material:"Kertas Tyvek",model:"Standard",price:2500,unit:"pcs",icon:"🎟️",desc:"Gelang kertas custom untuk seminar, konser, pameran, dan event."},
+    {id:2,name:"Gelang Kain",category:"Gelang",material:"Kain Polyester",model:"Standard",price:5500,unit:"pcs",icon:"🎫",desc:"Gelang kain custom dengan desain sesuai kebutuhan event."},
+    {id:3,name:"Gelang Kain Toggle",category:"Gelang",material:"Kain Polyester",model:"Toggle",price:6500,unit:"pcs",icon:"🎟️",desc:"Gelang kain dengan pengunci toggle."},
+    {id:4,name:"Gelang Kain Stopper",category:"Gelang",material:"Kain Polyester",model:"Stopper",price:6000,unit:"pcs",icon:"🎟️",desc:"Gelang kain dengan pengunci stopper."},
+    {id:5,name:"Lanyard Event",category:"Lanyard",material:"Polyester",model:"Standard",price:8500,unit:"pcs",icon:"🪪",desc:"Lanyard custom untuk identitas peserta dan panitia."},
+    {id:6,name:"ID Card Event",category:"ID Card",material:"PVC",model:"Standard",price:7000,unit:"pcs",icon:"💳",desc:"ID card custom untuk peserta, panitia, atau crew."}
+  ],
+  customers:[
+    {id:1,name:"Andi Event Organizer",email:"andi@email.com",phone:"081234567890",address:"Depok"},
+    {id:2,name:"Komunitas Musik Depok",email:"musik@email.com",phone:"081234567891",address:"Depok"}
+  ],
+  designs:[
+    {id:"DS-001",customer:"Andi Event Organizer",type:"Upload Desain",title:"Gelang Konser 2026",brief:"Logo event + barcode",version:2,status:"Approved",date:"2026-08-18",file:"desain-gelang.png",note:"Desain telah disetujui."},
+    {id:"DS-002",customer:"Komunitas Musik Depok",type:"Request Desain",title:"Lanyard Komunitas",brief:"Warna hitam dan logo komunitas",version:1,status:"Menunggu Desainer",date:"2026-08-19",file:"",note:"Menunggu diproses desainer."}
+  ],
+  orders:[
+    {id:"PO-26001",customer:"Andi Event Organizer",product:"Gelang Kain",qty:1000,price:5500,total:5500000,design:"DS-001",paymentStatus:"DP Dibayar",paymentAmount:2750000,estimate:"2026-08-25",status:"Produksi",progress:60,created:"2026-08-18",note:"1000 pcs, barcode."},
+    {id:"PO-26002",customer:"Komunitas Musik Depok",product:"Lanyard Event",qty:300,price:8500,total:2550000,design:"DS-002",paymentStatus:"Belum Bayar",paymentAmount:0,estimate:"2026-08-28",status:"Menunggu Desain",progress:20,created:"2026-08-19",note:"Lanyard 2 sisi."},
+    {id:"PO-26003",customer:"Seminar Nasional",product:"ID Card Event",qty:500,price:7000,total:3500000,design:"Approved",paymentStatus:"Lunas",paymentAmount:3500000,estimate:"2026-08-22",status:"Selesai",progress:100,created:"2026-08-15",note:"ID card + holder."}
+  ],
+  payments:[],
+  notifications:[]
+};
+
+let db=loadDB();
+let state={role:"",name:"",page:"dashboard",filter:"Semua"};
+
+function loadDB(){
+  try{return JSON.parse(localStorage.getItem(DBKEY))||structuredClone(defaultDB)}
+  catch(e){return structuredClone(defaultDB)}
+}
+function saveDB(){localStorage.setItem(DBKEY,JSON.stringify(db))}
+function money(n){return "Rp "+Number(n||0).toLocaleString("id-ID")}
+function today(){return new Date().toISOString().slice(0,10)}
+function id(prefix){return prefix+"-"+String(Date.now()).slice(-6)}
+function badge(s){
+  const map={
+    "Selesai":"green","Produksi":"blue","Menunggu Desain":"yellow","Menunggu Desainer":"yellow",
+    "Menunggu Approval":"yellow","Menunggu Konfirmasi":"yellow","Revisi":"red","Approved":"green",
+    "DP Dibayar":"blue","Lunas":"green","Belum Bayar":"red","Desain pelanggan":"purple","Request Desain":"purple"
+  };
+  return `<span class="badge ${map[s]||"gray"}">${s}</span>`;
+}
+function stat(icon,title,value,sub){
+ return `<div class="card stat"><div><div class="muted">${title}</div><h3>${value}</h3><span class="small">${sub}</span></div><div class="stat-icon">${icon}</div></div>`;
+}
+
+const menus={
+"Pelanggan":[
+ ["dashboard","Dashboard"],["catalog","Katalog Produk"],["design","Desain Saya"],
+ ["orders","Pesanan & PO"],["monitor","Monitoring"],["notifications","Notifikasi"],["help","Konsultasi"]
+],
+"Desainer":[
+ ["dashboard","Dashboard"],["design","Request Desain"],["orders","Pesanan Terkait"],["monitor","Status Produksi"]
+],
+"Admin":[
+ ["dashboard","Dashboard"],["catalog","Kelola Produk"],["customers","Data Pelanggan"],
+ ["design","Kelola Desain"],["orders","Kelola PO"],["payments","Pembayaran"],
+ ["monitor","Monitoring Produksi"],["reports","Laporan"],["notifications","Notifikasi"]
+],
+"Pemilik":[
+ ["dashboard","Dashboard"],["orders","Monitoring PO"],["monitor","Monitoring Produksi"],
+ ["reports","Laporan & Statistik"]
+]};
+
+function login(){
+ state.name=document.getElementById("loginName").value.trim()||"Demo User";
+ state.role=document.getElementById("loginRole").value;
+ state.page="dashboard";
+ document.getElementById("loginPage").classList.add("hidden");
+ document.getElementById("app").classList.remove("hidden");
+ renderNav();render();
+}
+function logout(){
+ document.getElementById("app").classList.add("hidden");
+ document.getElementById("loginPage").classList.remove("hidden");
+}
+function renderNav(){
+ document.getElementById("roleBadge").textContent=state.role;
+ document.getElementById("nav").innerHTML=(menus[state.role]||[]).map(m=>
+ `<button class="${state.page===m[0]?'active':''}" onclick="go('${m[0]}')">◈ <span>${m[1]}</span></button>`
+ ).join("");
+}
+function go(page){state.page=page;renderNav();render()}
+function render(){
+ const names={
+ dashboard:"Dashboard",catalog:"Katalog Produk",customers:"Data Pelanggan",design:"Pengelolaan Desain",
+ orders:"Purchase Order",payments:"Pembayaran",monitor:"Monitoring Produksi",reports:"Laporan & Statistik",
+ notifications:"Notifikasi",help:"Konsultasi"
+ };
+ document.getElementById("pageTitle").textContent=names[state.page]||"Paceds Printing";
+ document.getElementById("content").innerHTML=(pages[state.page]||pages.dashboard)();
+}
+
+/* ========================= DASHBOARD ========================= */
+const pages={};
+
+pages.dashboard=()=>`
+<div class="page-head">
+ <div><h2>Dashboard ${state.role}</h2><p>Selamat datang, ${state.name}. Berikut ringkasan sistem Paceds Printing.</p></div>
+</div>
+<div class="grid g4">
+ ${stat("📦","Total PO",db.orders.length,"Purchase order")}
+ ${stat("🎨","Desain",db.designs.length,"Data desain")}
+ ${stat("⚙️","Produksi",db.orders.filter(o=>o.status==="Produksi").length,"Sedang dikerjakan")}
+ ${stat("✅","Selesai",db.orders.filter(o=>o.status==="Selesai").length,"Pesanan selesai")}
+</div>
+<div class="grid g2" style="margin-top:17px">
+ <div class="card"><h3>Pesanan Terbaru</h3>${orderRows(5)}</div>
+ <div class="card"><h3>Alur Utama Sistem</h3>
+  <div class="timeline">
+   <div class="step done"><b>1. Informasi Produk</b><div class="muted">Pelanggan melihat katalog, model, bahan, spesifikasi, dan harga.</div></div>
+   <div class="step done"><b>2. Pengelolaan Desain</b><div class="muted">Upload desain sendiri atau request desain ke desainer.</div></div>
+   <div class="step"><b>3. PO & Pembayaran</b><div class="muted">Pelanggan membuat PO dan admin mencatat DP/pembayaran.</div></div>
+   <div class="step"><b>4. Produksi & Monitoring</b><div class="muted">Admin memperbarui progres sampai pesanan selesai.</div></div>
+  </div>
+ </div>
+</div>
+<div class="grid g3" style="margin-top:17px">
+ <div class="card"><div class="kpi"><b>Nilai Pesanan</b><span>💰</span></div><h2>${money(db.orders.reduce((a,o)=>a+o.total,0))}</h2><span class="muted">Total nilai seluruh PO</span></div>
+ <div class="card"><div class="kpi"><b>Desain Menunggu</b><span>🎨</span></div><h2>${db.designs.filter(d=>d.status!=="Approved").length}</h2><span class="muted">Perlu tindakan</span></div>
+ <div class="card"><div class="kpi"><b>Rata-rata Progress</b><span>📈</span></div><h2>${Math.round(db.orders.reduce((a,o)=>a+o.progress,0)/Math.max(db.orders.length,1))}%</h2><span class="muted">Pengerjaan produksi</span></div>
+</div>`;
+
+function orderRows(n){
+ return db.orders.slice(0,n).map(o=>`<div style="padding:11px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px">
+ <div><b>${o.id}</b><div class="muted">${o.customer} · ${o.product}</div></div>${badge(o.status)}</div>`).join("")||`<div class="empty">Belum ada pesanan.</div>`;
+}
+
+/* ========================= CATALOG ========================= */
+pages.catalog=()=>`
+<div class="page-head">
+ <div><h2>${state.role==="Admin"?"Kelola Produk":"Katalog Produk"}</h2><p>Katalog produk event beserta variasi, bahan, model, dan harga.</p></div>
+ ${state.role==="Admin"?'<button class="btn btn-primary" onclick="productModal()">+ Tambah Produk</button>':''}
+</div>
+<div class="filters">
+ <input id="searchProduct" placeholder="Cari produk..." oninput="filterCatalog()">
+ <select id="filterCategory" onchange="filterCatalog()"><option>Semua</option><option>Gelang</option><option>Lanyard</option><option>ID Card</option></select>
+</div>
+<div class="products" id="productList">${db.products.map(productCard).join("")}</div>`;
+
+function productCard(p){
+ return `<div class="card product">
+  <div class="product-img">${p.icon}</div>
+  <div class="product-body">
+   ${badge(p.category)} <h3>${p.name}</h3>
+   <div class="muted">${p.desc}</div>
+   <p class="small"><b>Bahan:</b> ${p.material} · <b>Model:</b> ${p.model}</p>
+   <div class="price">${money(p.price)} / ${p.unit}</div>
+   ${state.role==="Pelanggan"?`<button class="btn btn-primary" onclick="orderModal(${p.id})">Pesan Produk</button>`:""}
+   ${state.role==="Admin"?`<button class="btn btn-light" onclick="productModal(${p.id})">Edit</button> <button class="btn btn-danger" onclick="deleteProduct(${p.id})">Hapus</button>`:""}
+  </div>
+ </div>`;
+}
+function filterCatalog(){
+ const q=(document.getElementById("searchProduct").value||"").toLowerCase();
+ const c=document.getElementById("filterCategory").value;
+ document.getElementById("productList").innerHTML=db.products.filter(p=>
+  (p.name+p.desc+p.material+p.model).toLowerCase().includes(q)&&(c==="Semua"||p.category===c)
+ ).map(productCard).join("");
+}
+function productModal(pid=null){
+ const p=pid?db.products.find(x=>x.id===pid):{name:"",category:"Gelang",material:"",model:"",price:"",unit:"pcs",icon:"🎟️",desc:""};
+ openModal(`<div class="modal-head"><h2>${pid?"Edit":"Tambah"} Produk</h2><button class="close" onclick="closeModal()">×</button></div>
+ <div class="grid g2">
+  <div class="field"><label>Nama Produk</label><input id="pname" value="${p.name}"></div>
+  <div class="field"><label>Kategori</label><select id="pcat"><option ${p.category==="Gelang"?"selected":""}>Gelang</option><option ${p.category==="Lanyard"?"selected":""}>Lanyard</option><option ${p.category==="ID Card"?"selected":""}>ID Card</option></select></div>
+  <div class="field"><label>Bahan</label><input id="pmaterial" value="${p.material}"></div>
+  <div class="field"><label>Model / Variasi</label><input id="pmodel" value="${p.model}"></div>
+  <div class="field"><label>Harga</label><input id="pprice" type="number" value="${p.price}"></div>
+  <div class="field"><label>Satuan</label><input id="punit" value="${p.unit}"></div>
+ </div>
+ <div class="field"><label>Deskripsi</label><textarea id="pdesc">${p.desc}</textarea></div>
+ <button class="btn btn-primary" onclick="saveProduct(${pid||"null"})">Simpan</button>`);
+}
+function saveProduct(pid){
+ const p={id:pid||Date.now(),name:pname.value,category:pcat.value,material:pmaterial.value,model:pmodel.value,price:+pprice.value,unit:punit.value,icon:"🎟️",desc:pdesc.value};
+ if(pid){let i=db.products.findIndex(x=>x.id===pid);db.products[i]=p}else db.products.push(p);
+ saveDB();closeModal();render();
+}
+function deleteProduct(pid){if(confirm("Hapus produk ini?")){db.products=db.products.filter(p=>p.id!==pid);saveDB();render()}}
+
+/* ========================= CUSTOMERS ========================= */
+pages.customers=()=>`
+<div class="page-head"><div><h2>Data Pelanggan</h2><p>Data pelanggan yang melakukan pemesanan.</p></div><button class="btn btn-primary" onclick="customerModal()">+ Pelanggan</button></div>
+<div class="card"><div class="table-wrap"><table class="table"><thead><tr><th>ID</th><th>Nama</th><th>Email</th><th>Telepon</th><th>Alamat</th><th>Aksi</th></tr></thead><tbody>
+${db.customers.map(c=>`<tr><td>${c.id}</td><td><b>${c.name}</b></td><td>${c.email}</td><td>${c.phone}</td><td>${c.address}</td><td><button class="btn btn-light" onclick="customerModal(${c.id})">Edit</button></td></tr>`).join("")}
+</tbody></table></div></div>`;
+function customerModal(cid=null){
+ const c=cid?db.customers.find(x=>x.id===cid):{name:"",email:"",phone:"",address:""};
+ openModal(`<div class="modal-head"><h2>${cid?"Edit":"Tambah"} Pelanggan</h2><button class="close" onclick="closeModal()">×</button></div>
+ <div class="field"><label>Nama</label><input id="cname" value="${c.name}"></div>
+ <div class="grid g2"><div class="field"><label>Email</label><input id="cemail" value="${c.email}"></div><div class="field"><label>Telepon</label><input id="cphone" value="${c.phone}"></div></div>
+ <div class="field"><label>Alamat</label><textarea id="caddress">${c.address}</textarea></div>
+ <button class="btn btn-primary" onclick="saveCustomer(${cid||"null"})">Simpan</button>`);
+}
+function saveCustomer(cid){
+ const c={id:cid||Date.now(),name:cname.value,email:cemail.value,phone:cphone.value,address:caddress.value};
+ if(cid)db.customers[db.customers.findIndex(x=>x.id===cid)]=c;else db.customers.push(c);
+ saveDB();closeModal();render();
+}
+
+/* ========================= DESIGN ========================= */
+pages.design=()=>`
+<div class="page-head">
+ <div><h2>Pengelolaan Desain</h2><p>Upload desain, request desain, revisi, versioning, dan approval.</p></div>
+ ${state.role==="Pelanggan"?'<button class="btn btn-primary" onclick="designModal()">+ Ajukan Desain</button>':''}
+</div>
+<div class="card"><div class="table-wrap"><table class="table"><thead><tr>
+<th>ID</th><th>Pelanggan</th><th>Jenis</th><th>Judul</th><th>Versi</th><th>Status</th><th>Tanggal</th><th>Aksi</th>
+</tr></thead><tbody>${db.designs.map(designRow).join("")}</tbody></table></div></div>`;
+
+function designRow(d){
+ let actions="";
+ if(state.role==="Desainer")actions=`<button class="btn btn-primary" onclick="designerProcess('${d.id}')">Proses</button>`;
+ else if(state.role==="Pelanggan")actions=`<button class="btn btn-light" onclick="designDetail('${d.id}')">Detail</button> ${d.status==="Revisi"?`<button class="btn btn-primary" onclick="revision('${d.id}')">Revisi</button>`:""}`;
+ else actions=`<button class="btn btn-light" onclick="designDetail('${d.id}')">Detail</button>`;
+ return `<tr><td><b>${d.id}</b></td><td>${d.customer}</td><td>${d.type}</td><td>${d.title}</td><td>v${d.version}</td><td>${badge(d.status)}</td><td>${d.date}</td><td>${actions}</td></tr>`;
+}
+function designModal(){
+ openModal(`<div class="modal-head"><h2>Ajukan Desain</h2><button class="close" onclick="closeModal()">×</button></div>
+ <div class="field"><label>Jenis Pengajuan</label><select id="dtype"><option>Upload Desain</option><option>Request Desain</option></select></div>
+ <div class="field"><label>Nama Event / Judul</label><input id="dtitle" placeholder="Contoh: Konser Musik 2026"></div>
+ <div class="field"><label>Brief Desain</label><textarea id="dbrief" placeholder="Ukuran, warna, teks, logo, barcode, referensi, dll."></textarea></div>
+ <div class="field"><label>File Desain / Referensi</label><input id="dfile" type="file"></div>
+ <button class="btn btn-primary" onclick="saveDesign()">Simpan Pengajuan</button>`);
+}
+function saveDesign(){
+ const file=document.getElementById("dfile").files[0];
+ db.designs.unshift({id:id("DS"),customer:state.name,type:dtype.value,title:dtitle.value||"Desain Baru",brief:dbrief.value,version:1,status:dtype.value==="Upload Desain"?"Menunggu Approval":"Menunggu Desainer",date:today(),file:file?file.name:"",note:"Pengajuan baru."});
+ db.notifications.unshift({id:Date.now(),text:"Pengajuan desain baru "+dtitle.value,status:"Baru",date:today()});
+ saveDB();closeModal();render();
+}
+function designDetail(did){
+ const d=db.designs.find(x=>x.id===did);
+ openModal(`<div class="modal-head"><h2>${d.title}</h2><button class="close" onclick="closeModal()">×</button></div>
+ <div class="grid g2"><div><span class="small">ID</span><b>${d.id}</b></div><div><span class="small">Status</span><div>${badge(d.status)}</div></div><div><span class="small">Jenis</span><b>${d.type}</b></div><div><span class="small">Versi</span><b>v${d.version}</b></div></div>
+ <div class="notice" style="margin:15px 0">${d.note||"Tidak ada catatan."}</div>
+ <p><b>Brief</b></p><p class="muted">${d.brief||"-"}</p><p><b>File</b></p><p class="muted">${d.file||"Tidak ada file."}</p>
+ <button class="btn btn-light" onclick="closeModal()">Tutup</button>`);
+}
+function designerProcess(did){
+ const d=db.designs.find(x=>x.id===did);
+ if(d.status==="Menunggu Desainer"){d.status="Menunggu Approval";d.version++;d.note="Desain dibuat oleh desainer dan menunggu approval pelanggan."}
+ else if(d.status==="Revisi"){d.status="Menunggu Approval";d.version++;d.note="Revisi desain telah dikirim kembali untuk approval."}
+ else d.status="Approved";
+ db.notifications.unshift({id:Date.now(),text:`Status desain ${d.id} diperbarui menjadi ${d.status}`,status:"Baru",date:today()});
+ saveDB();render();
+}
+function revision(did){
+ const d=db.designs.find(x=>x.id===did);
+ openModal(`<div class="modal-head"><h2>Upload Revisi</h2><button class="close" onclick="closeModal()">×</button></div>
+ <div class="field"><label>File Revisi</label><input type="file" id="revfile"></div><div class="field"><label>Catatan</label><textarea id="revnote"></textarea></div>
+ <button class="btn btn-primary" onclick="saveRevision('${did}')">Kirim Revisi</button>`);
+}
+function saveRevision(did){
+ const d=db.designs.find(x=>x.id===did);const f=document.getElementById("revfile").files[0];
+ d.version++;d.status="Menunggu Approval";d.file=f?f.name:d.file;d.note=document.getElementById("revnote").value||"Revisi dikirim.";
+ saveDB();closeModal();render();
+}
+
+/* ========================= ORDERS / PO ========================= */
+pages.orders=()=>`
+<div class="page-head">
+ <div><h2>Purchase Order</h2><p>Pengajuan PO, spesifikasi produk, desain, estimasi, dan status.</p></div>
+ ${state.role==="Pelanggan"?'<button class="btn btn-primary" onclick="orderModal()">+ Buat PO</button>':''}
+</div>
+<div class="card"><div class="table-wrap"><table class="table"><thead><tr>
+<th>PO</th><th>Pelanggan</th><th>Produk</th><th>Qty</th><th>Total</th><th>Pembayaran</th><th>Estimasi</th><th>Status</th><th>Aksi</th>
+</tr></thead><tbody>${db.orders.map(orderRow).join("")}</tbody></table></div></div>`;
+
+function orderRow(o){
+ let actions=`<button class="btn btn-light" onclick="orderDetail('${o.id}')">Detail</button>`;
+ if(state.role==="Admin")actions+=` <button class="btn btn-primary" onclick="updateOrder('${o.id}')">Update</button>`;
+ return `<tr><td><b>${o.id}</b></td><td>${o.customer}</td><td>${o.product}</td><td>${o.qty}</td><td>${money(o.total)}</td><td>${badge(o.paymentStatus)}</td><td>${o.estimate}</td><td>${badge(o.status)}</td><td>${actions}</td></tr>`;
+}
+function orderModal(productId=null){
+ const selected=productId?db.products.find(p=>p.id===productId):db.products[0];
+ openModal(`<div class="modal-head"><h2>Buat Purchase Order</h2><button class="close" onclick="closeModal()">×</button></div>
+ <div class="field"><label>Produk</label><select id="oproduct">${db.products.map(p=>`<option value="${p.id}" ${selected&&p.id===selected.id?"selected":""}>${p.name} - ${money(p.price)}/pcs</option>`).join("")}</select></div>
+ <div class="grid g2"><div class="field"><label>Jumlah</label><input id="oqty" type="number" value="100" min="1"></div><div class="field"><label>Estimasi Selesai</label><input id="oestimate" type="date" value="2026-08-30"></div></div>
+ <div class="field"><label>Desain</label><select id="odesign"><option value="">Belum memilih</option>${db.designs.map(d=>`<option value="${d.id}">${d.id} - ${d.title} (${d.status})</option>`).join("")}</select></div>
+ <div class="field"><label>Spesifikasi Pesanan</label><textarea id="onote" placeholder="Bahan, model, ukuran, barcode/non-barcode, warna, dll."></textarea></div>
+ <div class="field"><label>Jenis Pembayaran Awal</label><select id="opayment"><option>Belum Bayar</option><option>DP 50%</option><option>Lunas</option></select></div>
+ <button class="btn btn-primary" onclick="saveOrder()">Ajukan PO</button>`);
+}
+function saveOrder(){
+ const p=db.products.find(x=>x.id==document.getElementById("oproduct").value);
+ const qty=+document.getElementById("oqty").value||1;
+ const pay=document.getElementById("opayment").value;
+ let amount=pay==="DP 50%"?p.price*qty*.5:pay==="Lunas"?p.price*qty:0;
+ const o={id:id("PO"),customer:state.name,product:p.name,qty,price:p.price,total:p.price*qty,design:odesign.value,paymentStatus:pay==="Belum Bayar"?"Belum Bayar":pay==="Lunas"?"Lunas":"DP Dibayar",paymentAmount:amount,estimate:oestimate.value,status:"Menunggu Konfirmasi",progress:5,created:today(),note:onote.value};
+ db.orders.unshift(o);db.notifications.unshift({id:Date.now(),text:`PO ${o.id} berhasil dibuat.`,status:"Baru",date:today()});
+ saveDB();closeModal();go("orders");
+}
+function orderDetail(oid){
+ const o=db.orders.find(x=>x.id===oid);
+ openModal(`<div class="modal-head"><h2>${o.id}</h2><button class="close" onclick="closeModal()">×</button></div>
+ <div class="grid g2">
+ <div><span class="small">Pelanggan</span><b>${o.customer}</b></div><div><span class="small">Produk</span><b>${o.product}</b></div>
+ <div><span class="small">Jumlah</span><b>${o.qty} pcs</b></div><div><span class="small">Total</span><b>${money(o.total)}</b></div>
+ <div><span class="small">Pembayaran</span><div>${badge(o.paymentStatus)} <b>${money(o.paymentAmount)}</b></div></div>
+ <div><span class="small">Estimasi</span><b>${o.estimate}</b></div>
+ </div>
+ <hr><p><b>Progress Produksi ${o.progress}%</b></p><div class="progress"><span style="width:${o.progress}%"></span></div>
+ <div class="timeline">
+ <div class="step done"><b>PO Diajukan</b><div class="muted">${o.created}</div></div>
+ <div class="step ${o.progress>=30?"done":""}"><b>Desain</b><div class="muted">Persiapan dan approval desain.</div></div>
+ <div class="step ${o.progress>=60?"done":""}"><b>Produksi</b><div class="muted">Proses pengerjaan produk.</div></div>
+ <div class="step ${o.progress>=100?"done":""}"><b>Selesai</b><div class="muted">Siap diambil/dikirim.</div></div></div>
+ <div class="notice">Catatan: ${o.note||"-"}</div>`);
+}
+function updateOrder(oid){
+ const o=db.orders.find(x=>x.id===oid);
+ openModal(`<div class="modal-head"><h2>Update ${o.id}</h2><button class="close" onclick="closeModal()">×</button></div>
+ <div class="field"><label>Status</label><select id="ustatus">${["Menunggu Konfirmasi","Menunggu Desain","Produksi","Quality Check","Siap Diambil/Dikirim","Selesai","Revisi"].map(s=>`<option ${o.status===s?"selected":""}>${s}</option>`).join("")}</select></div>
+ <div class="field"><label>Progress (%)</label><input id="uprogress" type="number" min="0" max="100" value="${o.progress}"></div>
+ <div class="field"><label>Estimasi Selesai</label><input id="uestimate" type="date" value="${o.estimate}"></div>
+ <div class="field"><label>Catatan Produksi</label><textarea id="unote">${o.note||""}</textarea></div>
+ <button class="btn btn-primary" onclick="saveOrderUpdate('${oid}')">Simpan Update</button>`);
+}
+function saveOrderUpdate(oid){
+ const o=db.orders.find(x=>x.id===oid);
+ o.status=ustatus.value;o.progress=Math.max(0,Math.min(100,+uprogress.value));o.estimate=uestimate.value;o.note=unote.value;
+ if(o.status==="Selesai")o.progress=100;
+ db.notifications.unshift({id:Date.now(),text:`PO ${o.id}: status menjadi ${o.status}`,status:"Baru",date:today()});
+ saveDB();closeModal();render();
+}
+
+/* ========================= PAYMENTS ========================= */
+pages.payments=()=>`
+<div class="page-head"><div><h2>Pembayaran</h2><p>Pencatatan DP dan pelunasan pesanan.</p></div></div>
+<div class="card"><div class="table-wrap"><table class="table"><thead><tr><th>PO</th><th>Pelanggan</th><th>Total</th><th>Terbayar</th><th>Sisa</th><th>Status</th><th>Aksi</th></tr></thead><tbody>
+${db.orders.map(o=>`<tr><td><b>${o.id}</b></td><td>${o.customer}</td><td>${money(o.total)}</td><td>${money(o.paymentAmount)}</td><td>${money(o.total-o.paymentAmount)}</td><td>${badge(o.paymentStatus)}</td><td><button class="btn btn-primary" onclick="paymentModal('${o.id}')">Catat Pembayaran</button></td></tr>`).join("")}
+</tbody></table></div></div>`;
+function paymentModal(oid){
+ const o=db.orders.find(x=>x.id===oid);
+ openModal(`<div class="modal-head"><h2>Pembayaran ${o.id}</h2><button class="close" onclick="closeModal()">×</button></div>
+ <p>Total: <b>${money(o.total)}</b></p><p>Terbayar: <b>${money(o.paymentAmount)}</b></p><p>Sisa: <b>${money(o.total-o.paymentAmount)}</b></p>
+ <div class="field"><label>Nominal Pembayaran</label><input id="payamount" type="number" value="${o.total-o.paymentAmount}"></div>
+ <div class="field"><label>Catatan</label><textarea id="paynote"></textarea></div>
+ <button class="btn btn-primary" onclick="savePayment('${oid}')">Simpan Pembayaran</button>`);
+}
+function savePayment(oid){
+ const o=db.orders.find(x=>x.id===oid),amount=+payamount.value||0;
+ o.paymentAmount=Math.min(o.total,o.paymentAmount+amount);
+ o.paymentStatus=o.paymentAmount>=o.total?"Lunas":"DP Dibayar";
+ db.payments.push({id:id("PAY"),order:oid,amount,date:today(),note:paynote.value});
+ saveDB();closeModal();render();
+}
+
+/* ========================= MONITORING ========================= */
+pages.monitor=()=>`
+<div class="page-head"><div><h2>Monitoring Pengerjaan</h2><p>Monitoring estimasi dan progres produksi.</p></div></div>
+<div class="grid g2">${db.orders.map(o=>`
+<div class="card">
+ <div style="display:flex;justify-content:space-between;gap:10px"><div><b>${o.id}</b><div class="muted">${o.product} · ${o.qty} pcs</div></div>${badge(o.status)}</div>
+ <div style="display:flex;justify-content:space-between;margin:17px 0 7px"><b>Progress</b><b>${o.progress}%</b></div>
+ <div class="progress"><span style="width:${o.progress}%"></span></div>
+ <div style="margin-top:14px" class="muted">Estimasi selesai: <b style="color:var(--text)">${o.estimate}</b></div>
+ <div class="muted" style="margin-top:5px">Pelanggan: ${o.customer}</div>
+ ${state.role==="Admin"?`<button class="btn btn-primary" style="margin-top:13px" onclick="updateOrder('${o.id}')">Update Progress</button>`:""}
+</div>`).join("")}</div>`;
+
+/* ========================= REPORT ========================= */
+pages.reports=()=>`
+<div class="page-head"><div><h2>Laporan & Statistik</h2><p>Ringkasan operasional sistem.</p></div><button class="btn btn-primary" onclick="window.print()">Cetak</button></div>
+<div class="grid g4">
+ ${stat("📦","Total PO",db.orders.length,"Semua PO")}
+ ${stat("💰","Nilai PO",money(db.orders.reduce((a,o)=>a+o.total,0)),"Total nilai")}
+ ${stat("💳","Pembayaran",money(db.orders.reduce((a,o)=>a+o.paymentAmount,0)),"Sudah diterima")}
+ ${stat("🎨","Desain",db.designs.length,"Total desain")}
+</div>
+<div class="grid g2" style="margin-top:17px">
+ <div class="card"><h3>Status PO</h3>${["Menunggu Konfirmasi","Menunggu Desain","Produksi","Quality Check","Siap Diambil/Dikirim","Selesai","Revisi"].map(s=>{
+  const n=db.orders.filter(o=>o.status===s).length;
+  return `<div style="margin:15px 0"><div class="kpi"><b>${s}</b><span>${n}</span></div><div class="progress" style="margin-top:6px"><span style="width:${db.orders.length?n/db.orders.length*100:0}%"></span></div></div>`;
+ }).join("")}</div>
+ <div class="card"><h3>Ringkasan Produk</h3>${db.products.map(p=>{
+  const n=db.orders.filter(o=>o.product===p.name).reduce((a,o)=>a+o.qty,0);
+  return `<div style="padding:11px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between"><span>${p.name}</span><b>${n} pcs</b></div>`;
+ }).join("")}</div>
+</div>`;
+
+pages.notifications=()=>`
+<div class="page-head"><div><h2>Notifikasi</h2><p>Informasi perubahan desain dan pesanan.</p></div><button class="btn btn-light" onclick="clearNotif()">Tandai Dibaca</button></div>
+<div class="card">${db.notifications.length?db.notifications.slice(0,30).map(n=>`<div style="padding:14px 0;border-bottom:1px solid var(--line)"><b>${n.text}</b><div class="muted">${n.date} · ${n.status}</div></div>`).join(""):`<div class="empty">Belum ada notifikasi.</div>`}</div>`;
+function clearNotif(){db.notifications=db.notifications.map(n=>({...n,status:"Dibaca"}));saveDB();render()}
+
+pages.help=()=>`
+<div class="page-head"><div><h2>Konsultasi WhatsApp</h2><p>WhatsApp digunakan sebagai media komunikasi pendukung, sedangkan data utama dicatat di website.</p></div></div>
+<div class="grid g2">
+ <div class="card"><h3>Butuh Konsultasi?</h3><p class="muted">Diskusikan ukuran, bahan, jumlah, model, desain, barcode, atau kebutuhan event.</p><button class="btn btn-success" onclick="alert('Demo WhatsApp. Pada implementasi dapat diarahkan ke nomor resmi Paceds Printing.')">💬 Hubungi WhatsApp</button></div>
+ <div class="card"><h3>Alur Komunikasi</h3><div class="timeline">
+  <div class="step done"><b>Pelanggan konsultasi</b></div>
+  <div class="step"><b>Admin memberikan informasi</b></div>
+  <div class="step"><b>PO dicatat di website</b></div>
+  <div class="step"><b>Progres dipantau melalui website</b></div>
+ </div></div>
+</div>`;
+
+/* ========================= MODAL HELPERS ========================= */
+function openModal(html){document.getElementById("modalBox").innerHTML=html;document.getElementById("modal").classList.remove("hidden")}
+function closeModal(){document.getElementById("modal").classList.add("hidden")}
+document.getElementById("modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal()});
+
+/* ========================= DEMO RESET ========================= */
+window.resetDemo=function(){
+ localStorage.removeItem(DBKEY);db=loadDB();location.reload();
+}
+</script>
+</body>
+</html>
